@@ -12,6 +12,7 @@
 <nav class="navbar">
     <ul class="nav-links">
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -20,19 +21,21 @@
 
 <section class="hero">
     <h1>Rodrigo dos Santos Felix</h1>
-    <p>Dynamic Backend Engineer with 2+ years of experience in developing cloud-based applications using Java, Spring
-        Boot, and PostgreSQL. Proven expertise in creating scalable solutions in Python and managing AWS infrastructure.
-        Successfully optimized project efficiency through reusable code libraries and CI/CD pipelines. Committed to
-        advancing innovative software practices to enhance business workflows and deliver exceptional results.</p>
+    <p>Backend Engineer with 4+ years of experience in software development. Since 2024 I have worked with Java,
+        Spring Boot and Spring Batch on a service-oriented (SOA) API platform handling ~2.3 million requests per business
+        day. With Spring Batch, I cut the processing of an SQS queue with peaks of over 2,000 messages per second from
+        10&ndash;30 minutes to 5 minutes. Focused on performance, stability and quality: fixing memory leaks through heap
+        dumps, ~11% lower p90 latency, SonarQube quality gates in CI and code review, with AI-assisted development
+        (Claude Code) day to day.</p>
     <div class="tech-pills">
-        <span class="tech-pill">Java programming</span>
-        <span class="tech-pill">Python programming</span>
-        <span class="tech-pill">Go programming</span>
-        <span class="tech-pill">Cloud computing</span>
-        <span class="tech-pill">API development</span>
-        <span class="tech-pill">Data Engineer</span>
-        <span class="tech-pill">Kubernetes</span>
-        <span class="tech-pill">DevOps</span>
+        <span class="tech-pill">Java &amp; Spring Boot</span>
+        <span class="tech-pill">Spring Batch &amp; batch processing</span>
+        <span class="tech-pill">SQL &amp; query optimization</span>
+        <span class="tech-pill">Production performance &amp; stability</span>
+        <span class="tech-pill">Code quality &amp; code review</span>
+        <span class="tech-pill">AI-assisted development</span>
+        <span class="tech-pill">AWS &amp; Docker (ECS)</span>
+        <span class="tech-pill">CI/CD (GitHub Actions)</span>
     </div>
 </section>
 
@@ -42,28 +45,128 @@
         <div class="timeline-item">
             <h3>Backend Engineer - Cotefácil (04/2024 – Present)</h3>
             <ul>
-                <li>Configured SonarQube for code analysis within CI/CD pipelines, enhancing code quality and reducing
-                    bugs
+                <li>Work daily across all of the company's APIs: a service-oriented architecture (SOA) in Java/Spring
+                    Boot handling ~2.3 million requests per business day through an API gateway, with peaks of ~165 req/s
                 </li>
-                <li>Engineered cloud-based applications using Java, Spring Boot, and PostgreSQL</li>
-                <li>Developed a modular and scalable software solution leveraging Python</li>
-                <li>Created a robust AWS infrastructure adhering to cloud computing and FinOps best practices</li>
+                <li>Cut the processing time of an SQS queue with daily peaks of over 2,000 messages per second from
+                    10&ndash;30 minutes to 5 minutes, using Spring Batch and splitting publisher and consumer into
+                    separate APIs
+                </li>
+                <li>Fixed multiple memory leaks found through heap dumps, tuning memory and garbage collector usage, and
+                    removed N+1 patterns in HTTP calls and database queries by moving to batch processing. Result: no
+                    more CPU spikes or GC failures, with far fewer EC2 instances than before
+                </li>
+                <li>Reduced p90 latency by ~11% when processing responses via SQS and requests, where p90 reached
+                    seconds and sometimes minutes, using ElastiCache Redis caching, asynchronous processing of
+                    non-critical operations and Oracle query optimization
+                </li>
+                <li>Maintain SQS FIFO consumers in production with batch processing and selective manual
+                    acknowledgement
+                </li>
+                <li>Implemented observability with OpenTelemetry (Java Agent and Micrometer) across all Java APIs, with
+                    traces in Tempo, metrics in Prometheus and dashboards in Grafana. Result: found N+1 queries that
+                    saturated the database at peak times and added alerts for failures on critical endpoints
+                </li>
+                <li>Proposed, implemented and validated SonarQube quality gates in the GitHub Actions pipeline, blocking
+                    PRs with violations. Result: ~30% fewer bug cards in the month after rollout
+                </li>
+                <li>Instrumented servers with the CloudWatch Agent, found memory under-provisioning in the
+                    authenticated-users group and presented the upgrade cost estimate to leadership, which was approved
+                    and implemented
+                </li>
+                <li>Replaced manual deploys with Docker on ECS. Result: deploys in a few minutes, 1 to 3 per day,
+                    rollback by pointing the service to the previous task definition (uniquely tagged image in ECR) and
+                    blue/green on critical APIs
+                </li>
+                <li>Designed an IaC pipeline in GitHub Actions with terraform plan on PRs and a controlled terraform
+                    apply on merge, replacing the manual process. Result: infrastructure rollout time cut from 60 to 15
+                    minutes (&minus;75%)
+                </li>
+                <li>Set up a private Maven repository with AWS CodeArtifact and provision AWS infrastructure with
+                    Terraform (ECS, EC2, Load Balancer, VPC, Security Group, Lambda, SQS, SNS, S3, SSM) following least
+                    privilege. Review the team's changes
+                </li>
+                <li>Documented the architecture with the C4 model in Structurizr, validated in CI</li>
+                <li>Right-sized ECS tasks and auto scaling policies based on Container Insights and Load Balancer
+                    metrics, following FinOps practices
+                </li>
             </ul>
         </div>
 
         <div class="timeline-item">
-            <h3>Python Developer - Cotefácil (03/2022 – 04/2024)</h3>
+            <h3>Python Developer - Cotefácil (06/2023 – 04/2024)</h3>
             <ul>
-                <li>Engineered scalable solutions for integration systems utilizing Python, APIs, and web scraping
-                    technologies
+                <li>Built web scraping and data integration solutions with Python 3.8+, Scrapy and requests, automating
+                    the collection of quotation data from multiple sources
                 </li>
-                <li>Devised and managed a GitHub Actions CI/CD pipeline, streamlining build, test, and deployment
-                    workflows
+                <li>Implemented a CI/CD pipeline with GitHub Actions and Docker, automating build, tests and
+                    deployment
                 </li>
-                <li>Oversaw AWS cloud infrastructure management with Terraform and Docker, ensuring high availability
-                </li>
-                <li>Diagnosed and rectified bugs in Python scripts, facilitating seamless workflow operations</li>
+                <li>Managed the AWS infrastructure of the integration environments with Terraform and Docker</li>
             </ul>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Python Developer Trainee - Cotefácil (03/2022 – 06/2023)</h3>
+            <ul>
+                <li>Built web scraping and data integration solutions with Python 3.8+, Scrapy and requests, automating
+                    the collection of quotation data from multiple sources
+                </li>
+            </ul>
+        </div>
+
+        <div class="timeline-item">
+            <h3>IT Assistant - LPNet (10/2020 – 03/2022)</h3>
+            <ul>
+                <li>Built a data extraction and consolidation pipeline with Python and pandas, merging multiple flat
+                    files into structured reports. Result: manual processing cut from days to minutes
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="section">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3>Languages</h3>
+            <p>Java 8/21/25, Python 3.8+</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Frameworks</h3>
+            <p>Spring Boot 3.x/4.x, Spring MVC, Spring Batch, Spring Data JPA / Hibernate, Scrapy, requests, pandas</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Databases</h3>
+            <p>SQL, Oracle, MySQL, Redis</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Testing</h3>
+            <p>JUnit, Mockito, integration tests, characterization tests (golden master)</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Architecture &amp; Documentation</h3>
+            <p>Service-oriented architecture (SOA), REST APIs, C4 model (Structurizr)</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Practices</h3>
+            <p>Asynchronous messaging (SQS/SNS with DLQ and retry with backoff), batch processing, profiling,
+                performance analysis, code review, AI-assisted development and code analysis (Claude Code)</p>
+        </div>
+        <div class="timeline-item">
+            <h3>AWS</h3>
+            <p>ECS (incl. blue/green), EC2, Auto Scaling Groups, Load Balancer, SQS (incl. FIFO), SNS, Lambda, S3, RDS
+                (Oracle), ElastiCache (Redis), ECR, VPC, Security Group, SSM, CodeArtifact</p>
+        </div>
+        <div class="timeline-item">
+            <h3>DevOps &amp; IaC</h3>
+            <p>Terraform, Docker, GitHub Actions, CI/CD, SonarQube, FinOps, Maven, Git</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Observability</h3>
+            <p>OpenTelemetry, Micrometer, Tempo, Prometheus, Grafana, AWS CloudWatch (Container Insights, CloudWatch
+                Agent)</p>
         </div>
     </div>
 </section>
@@ -90,12 +193,16 @@
             <h3>Ambrosia Serve</h3>
             <div class="tech-pills">
                 <span class="tech-pill">Python</span>
+                <span class="tech-pill">FastAPI</span>
+                <span class="tech-pill">Hexagonal Architecture</span>
+                <span class="tech-pill">PostgreSQL</span>
                 <span class="tech-pill">Kubernetes</span>
-                <span class="tech-pill">DDD</span>
-                <span class="tech-pill">Clean Architecture</span>
             </div>
             <p>A scalable REST API designed to support a rapidly growing neighborhood snack bar by streamlining order
-                management.</p>
+                management. Built for the FIAP Postgraduate program in Software Architecture (Group 40, 2024), where I
+                was the main developer of the orders API: Python/FastAPI with hexagonal architecture (ports &amp;
+                adapters, unit of work), PostgreSQL via SQLAlchemy and tests with pytest + Testcontainers; serverless
+                authentication with Cognito + Lambda + API Gateway and an RDS database.</p>
             <a href="https://github.com/PostechSOAT2024Grupo40/ambrosia-serve" target="_blank" class="repo-link">
                 <i class="fab fa-github"></i> View Repository
             </a>
@@ -167,6 +274,10 @@
         <div class="timeline-item">
             <h3>B.Sc. Information Systems - Bauru University Center (06/2017 – 12/2022)</h3>
         </div>
+        <div class="timeline-item">
+            <h3>EF SET English Certificate - B2 Upper Intermediate (51/100)</h3>
+            <p>Languages: Portuguese (native), English (B2)</p>
+        </div>
     </div>
 </section>
 
@@ -174,7 +285,7 @@
     <h3>Get in Touch</h3>
     <p>
         <a href="mailto:felixs.rodrigo@gmail.com" target="_blank" class="repo-link">
-            <i class="fab fa-mail-reply-all"></i> Email: felixs.rodrigo@gmail.com
+            <i class="fas fa-envelope"></i> Email: felixs.rodrigo@gmail.com
         </a>
     </p>
     <p>
